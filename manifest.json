@@ -1,0 +1,12 @@
+{
+    "display_name": "Tikitaka",
+    "loading_order": 10,
+    "requires": [],
+    "optional": [],
+    "js": "index.js",
+    "css": "style.css",
+    "author": "",
+    "version": "1.0.0",
+    "homePage": "",
+    "generate_interceptor": "tikitaka_onGenerate"
+}

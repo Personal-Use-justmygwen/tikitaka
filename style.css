@@ -1,0 +1,564 @@
+/* Tikitaka - SillyTavern Real-Time Awareness Extension Styles
+ *
+ * PB&J Sandwich 디자인 가이드 및 SillyTavern 테마 스타일을 기반으로 정돈된 스타일
+ * 1. 루트 (#tikitaka-settings) 변수 / 리셋
+ * 2. 상단 타겟 활성화 헤더 카드 (.tt-mod-head)
+ * 3. 박스 (.tt-box) 및 접이식 박스 (.tt-collapsible)
+ * 4. 항목 칸 (.tt-item) 및 구분선
+ * 5. 공통 컨트롤 (옵션 행 / 스위치 / 아이콘 버튼 / 필드 / 라디오)
+ * 6. 기능별 세부 스타일 (Message Gap / Real-Time / Timestamps)
+ * 7. 하단 안내 문구 (.tt-note)
+ */
+
+
+/* ============================================================
+   1. 루트 및 리셋
+   ============================================================ */
+
+#tikitaka-settings {
+    --tt-sp: var(--spacing, 0.25rem);
+    --tt-line: var(--grey5050a, rgba(128, 128, 128, 0.5));
+    --tt-divider: 1px dashed color-mix(in srgb, var(--tt-line) 80%, transparent);
+    --tt-radius: var(--radius-lg, 0.5rem);
+    --tt-accent: var(--SmartThemeQuoteColor, #4a90d9);
+    --tt-track-off: var(--color-gray-300, #d1d5db);
+    --tt-thumb: var(--color-white, #fff);
+    --tt-strong: var(--font-weight-semibold, 600);
+    --tt-danger: var(--color-red-500, #ef4444);
+}
+
+/* hidden 속성이 display:block 에 지지 않도록 보장 */
+#tikitaka-settings [hidden] {
+    display: none !important;
+}
+
+/* 테마가 임의로 입힌 그림자/텍스트 그림자/필터 제거 (입력창·textarea·select 제외) */
+#tikitaka-settings *:not(input):not(textarea):not(select) {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+}
+
+
+/* ============================================================
+   2. 상단 타겟 활성화 헤더 카드
+   ============================================================ */
+
+/* 머리: 제목 + 설명 / 오른쪽 스위치.
+   Character Binder 의 "Current target" 박스처럼 왼쪽 강조선 + 옅은 배경의 인용문 스타일.
+   (--black30a 는 SillyTavern 테마 변수라 일부러 fallback 없음) */
+#tikitaka-settings .tt-mod-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--tt-sp) * 3);
+    margin-bottom: calc(var(--tt-sp) * 3);
+    padding: calc(var(--tt-sp) * 2) calc(var(--tt-sp) * 3);
+    border: 0;
+    border-left: 3px solid var(--tt-accent);
+    border-radius: 0 var(--tt-radius) var(--tt-radius) 0;
+    background: var(--black30a);
+}
+
+#tikitaka-settings .tt-mod-head-text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+#tikitaka-settings .tt-mod-head .tt-head {
+    margin: 0 0 calc(var(--tt-sp) * 0.5);
+    font-size: 1em;
+    font-weight: var(--tt-strong);
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#tikitaka-settings .tt-mod-head .tt-desc {
+    margin: 0;
+    font-size: 0.8em;
+    opacity: 0.7;
+    line-height: 1.4;
+}
+
+/* 꺼진 상태: 본문은 흐리게 (클릭 차단은 inert 담당), 머리 텍스트도 흐리게 */
+#tikitaka-settings .tt-body.tt-off {
+    opacity: 0.4;
+}
+
+#tikitaka-settings .tt-mod-head.tt-off .tt-mod-head-text {
+    opacity: 0.6;
+}
+
+
+/* ============================================================
+   3. 박스 (.tt-box) 및 접이식 박스 (.tt-collapsible)
+   ============================================================ */
+
+#tikitaka-settings .tt-box {
+    margin: calc(var(--tt-sp) * 3) 0;
+    padding: calc(var(--tt-sp) * 3) calc(var(--tt-sp) * 3.75);
+    border: 1px solid var(--tt-line) !important;
+    border-radius: var(--tt-radius);
+    background: transparent;
+    min-inline-size: 0;
+}
+
+#tikitaka-settings .tt-box:first-of-type {
+    margin-top: calc(var(--tt-sp) * 2.5);
+}
+
+#tikitaka-settings .tt-body > .tt-box:first-child {
+    margin-top: 0;
+}
+
+#tikitaka-settings .tt-box:last-child {
+    margin-bottom: 0;
+}
+
+#tikitaka-settings .tt-box > legend {
+    width: auto;
+    margin: 0;
+    padding: 0 calc(var(--tt-sp) * 1.5);
+    font-size: 0.85em;
+    font-weight: normal;
+    opacity: 0.7;
+    border: 0;
+    display: inline-flex;
+    align-items: center;
+}
+
+#tikitaka-settings .tt-box > legend i {
+    margin-right: calc(var(--tt-sp) * 1.5);
+}
+
+/* 접이식 박스: 접히면 제목 + 안내 문구(hint)만 남김 */
+#tikitaka-settings .tt-toggle {
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+#tikitaka-settings .tt-box legend i.tt-chevron {
+    margin: 0 0 0 calc(var(--tt-sp) * 1.5);
+    font-size: 0.8em;
+    transition: transform 0.2s;
+}
+
+#tikitaka-settings .tt-collapsible:not(.tt-collapsed) .tt-chevron {
+    transform: rotate(90deg);
+}
+
+#tikitaka-settings .tt-hint {
+    display: none;
+}
+
+#tikitaka-settings .tt-collapsible.tt-collapsed > .tt-hint {
+    display: block;
+    cursor: pointer;
+    margin-top: calc(var(--tt-sp) * 1.5);
+}
+
+#tikitaka-settings .tt-collapsible.tt-collapsed > *:not(legend):not(.tt-hint) {
+    display: none;
+}
+
+
+/* ============================================================
+   4. 항목 칸 (.tt-item) 및 구분선
+   ============================================================ */
+
+#tikitaka-settings .tt-intro {
+    padding-bottom: 0;
+}
+
+#tikitaka-settings .tt-intro + .tt-item {
+    padding-top: calc(var(--tt-sp) * 1.5);
+}
+
+#tikitaka-settings .tt-item {
+    padding: calc(var(--tt-sp) * 3) 0;
+}
+
+#tikitaka-settings .tt-item + .tt-item {
+    border-top: 1px dashed var(--tt-line);
+    border-top: var(--tt-divider);
+}
+
+#tikitaka-settings .tt-box > legend + .tt-item {
+    padding-top: 0;
+}
+
+#tikitaka-settings .tt-item:last-of-type,
+#tikitaka-settings .tt-item:last-child {
+    padding-bottom: 0;
+}
+
+#tikitaka-settings .tt-item.tt-disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+
+/* ============================================================
+   5. 공통 컨트롤 (스위치 / 옵션 / 버튼 / 필드 / 라디오)
+   ============================================================ */
+
+/* 공용 스위치: 둥근 트랙 + 동그라미, 켜면 테마 인용문 색 (30px × 16px 컴팩트) */
+#tikitaka-settings .tt-switch {
+    position: relative;
+    flex: 0 0 auto;
+    width: 30px;
+    height: 16px;
+    margin: 0;
+    cursor: pointer;
+}
+
+#tikitaka-settings .tt-switch input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 1;
+}
+
+#tikitaka-settings .tt-slider {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 9999px;
+    background: var(--tt-track-off);
+    border: 0;
+    transition: background 0.3s;
+}
+
+#tikitaka-settings .tt-slider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 9999px;
+    background: var(--tt-thumb);
+    transform: translateY(-50%);
+    transition: transform 0.3s;
+}
+
+#tikitaka-settings .tt-switch input:checked + .tt-slider {
+    background: var(--tt-accent);
+}
+
+#tikitaka-settings .tt-switch input:checked + .tt-slider::after {
+    transform: translate(14px, -50%);
+}
+
+#tikitaka-settings .tt-switch input:focus-visible + .tt-slider {
+    outline: 1px solid var(--tt-accent);
+    outline-offset: 1px;
+}
+
+#tikitaka-settings .tt-switch input:disabled {
+    cursor: not-allowed;
+}
+
+#tikitaka-settings .tt-switch input:disabled + .tt-slider {
+    opacity: 0.4;
+}
+
+/* 옵션 줄 */
+#tikitaka-settings .tt-opt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--tt-sp) * 3);
+    margin: 0 0 var(--tt-sp);
+    cursor: pointer;
+}
+
+#tikitaka-settings .tt-opt-row {
+    cursor: default;
+}
+
+#tikitaka-settings .tt-opt-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    cursor: pointer;
+}
+
+#tikitaka-settings .tt-opt-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-weight: var(--tt-strong);
+}
+
+/* 공용 설명 문구 */
+#tikitaka-settings .tt-desc {
+    display: block;
+    margin: 0;
+    font-size: 0.83em;
+    line-height: 1.4;
+    opacity: 0.65;
+}
+
+#tikitaka-settings .tt-desc code {
+    font-size: 0.92em;
+}
+
+#tikitaka-settings .tt-warn {
+    color: var(--tt-danger);
+    opacity: 0.9;
+}
+
+/* 제목 행 & 버튼 묶음 */
+#tikitaka-settings .tt-head-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--tt-sp) * 3);
+}
+
+#tikitaka-settings .tt-head-btns {
+    display: flex;
+    align-items: center;
+    gap: var(--tt-sp);
+    flex: 0 0 auto;
+}
+
+#tikitaka-settings .tt-icon-btn {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    background: none !important;
+    border: 0 !important;
+    color: inherit;
+    opacity: 0.6;
+    cursor: pointer;
+    border-radius: var(--tt-radius);
+    transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+#tikitaka-settings .tt-icon-btn:hover:not(:disabled) {
+    opacity: 1;
+}
+
+#tikitaka-settings .tt-icon-btn.tt-edit-active {
+    color: var(--tt-accent);
+    opacity: 1;
+}
+
+#tikitaka-settings .tt-icon-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* 의존 하위 옵션 묶음 */
+#tikitaka-settings .tt-modes {
+    margin-top: calc(var(--tt-sp) * 3);
+    padding-left: var(--tt-sp);
+}
+
+#tikitaka-settings .tt-modes.tt-disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* 라디오 */
+#tikitaka-settings .tt-radio {
+    display: flex;
+    align-items: flex-start;
+    gap: calc(var(--tt-sp) * 2);
+    margin: calc(var(--tt-sp) * 1.5) 0;
+    cursor: pointer;
+    font-size: 0.9em;
+}
+
+#tikitaka-settings .tt-radio input {
+    margin: 3px 0 0;
+    flex: 0 0 auto;
+    accent-color: var(--tt-accent);
+}
+
+/* 입력칸 필드 */
+#tikitaka-settings .tt-field {
+    display: block;
+    margin: calc(var(--tt-sp) * 1.5) 0;
+}
+
+#tikitaka-settings .tt-field-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--tt-sp) * 3);
+}
+
+#tikitaka-settings .tt-field-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 0.9em;
+}
+
+#tikitaka-settings .tt-field:not(.tt-field-row) .tt-field-name {
+    display: block;
+    margin-bottom: var(--tt-sp);
+}
+
+#tikitaka-settings .tt-field-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--tt-sp) * 2);
+    margin-bottom: var(--tt-sp);
+}
+
+#tikitaka-settings .tt-field .tt-field-head .tt-field-name {
+    margin: 0;
+    font-weight: var(--tt-strong);
+}
+
+#tikitaka-settings .tt-field + .tt-desc {
+    margin-top: var(--tt-sp);
+}
+
+#tikitaka-settings .text_pole {
+    width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+#tikitaka-settings textarea.text_pole {
+    resize: vertical;
+    font-size: 0.88em;
+    line-height: 1.45;
+}
+
+#tikitaka-settings .tt-field-row .text_pole {
+    flex: 0 0 auto;
+    width: 7em;
+    text-align: right;
+}
+
+#tikitaka-settings .tt-modes > .tt-field:first-child {
+    margin-top: 0;
+}
+
+#tikitaka-settings .tt-desc + .tt-field {
+    margin-top: calc(var(--tt-sp) * 3);
+}
+
+
+/* ============================================================
+   6. 기능별 세부 스타일 (Message Gap / Real-Time / Timestamps)
+   ============================================================ */
+
+/* 공용 점선 구분선 */
+#tikitaka-settings .tt-pos-group,
+#tikitaka-settings .tt-tpl-editor,
+#tikitaka-settings #tt_stamp_sub,
+#tikitaka-settings .tt-sub-opt {
+    margin-top: calc(var(--tt-sp) * 3);
+    padding-top: calc(var(--tt-sp) * 2.5);
+    border-top: 1px dashed var(--tt-line);
+    border-top: var(--tt-divider);
+}
+
+/* 최소 간격 입력창 (숫자 + 단위 셀렉트) */
+#tikitaka-settings .tt-gap-input {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--tt-sp) * 1.5);
+    flex: 0 0 auto;
+}
+
+#tikitaka-settings .tt-gap-input input[type="number"] {
+    width: 5.5em;
+    text-align: right;
+}
+
+#tikitaka-settings .tt-gap-input select {
+    width: auto;
+    min-width: 4.8em;
+}
+
+/* 인챗 위치 설정 시 깊이 / 역할 행 */
+#tikitaka-settings .tt-depth-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--tt-sp) * 3);
+    margin-top: calc(var(--tt-sp) * 2);
+    padding-left: calc(var(--tt-sp) * 5);
+}
+
+#tikitaka-settings .tt-depth-row.tt-disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+#tikitaka-settings .tt-disabled .tt-depth-row.tt-disabled {
+    opacity: 1;
+}
+
+#tikitaka-settings .tt-inline-field {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--tt-sp) * 1.5);
+    margin: 0;
+    font-size: 0.9em;
+}
+
+#tikitaka-settings .tt-inline-field input[type="number"] {
+    width: 4.5em;
+    text-align: right;
+}
+
+#tikitaka-settings .tt-inline-field select {
+    width: auto;
+    min-width: 6.5em;
+}
+
+/* 템플릿 에디터 그룹 */
+#tikitaka-settings .tt-tpl-group + .tt-tpl-group {
+    margin-top: calc(var(--tt-sp) * 3);
+}
+
+#tikitaka-settings .tt-tpl-group > .tt-desc {
+    margin-bottom: var(--tt-sp);
+}
+
+#tikitaka-settings .tt-vars {
+    margin-top: calc(var(--tt-sp) * 1.5);
+}
+
+#tikitaka-settings .tt-vars code {
+    font-size: 0.92em;
+}
+
+/* 시간대 미리보기 */
+#tikitaka-settings #tt_tz_preview {
+    margin-bottom: var(--tt-sp);
+    opacity: 0.85;
+}
+
+
+/* ============================================================
+   7. 하단 안내 문구
+   ============================================================ */
+
+#tikitaka-settings .tt-note.tt-desc {
+    margin-top: calc(var(--tt-sp) * 4);
+    text-align: center;
+    font-size: 0.75em;
+    color: var(--grey50, rgba(128, 128, 128, 0.9));
+    opacity: 1;
+}
